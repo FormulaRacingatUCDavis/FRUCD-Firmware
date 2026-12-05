@@ -5,6 +5,7 @@
 #include "main.h"
 #include "wheel_speed.h"
 #include "math.h"
+#include "iir.h"
 
 #define VOLTAGE_DIVIDER_RATIO (12.0 / (12.0 + 6.04))
 #define PSI_PER_KPA 0.145038
@@ -21,9 +22,9 @@ extern TIM_HandleTypeDef htim1;
 extern TIM_HandleTypeDef htim2;
 
 volatile ADC_Channel_t adc_channels[NUM_ADC_CHANNELS] = {
-		{SHOCK_ANGLE1_CHANNEL, 0, 0}, // SHOCK_ANGlE1, 333 Hz
-		{SHOCK_ANGLE2_CHANNEL, 0, 0}, // SHOCK_ANGLE2, 333 Hz
-		{BRAKE_TEMP_CHANNEL, 0, 0} // BRAKE TEMP 40 Hz
+		{SHOCK_ANGLE1_CHANNEL, 0, 0, {}, 1}, // SHOCK_ANGlE1, 333 Hz
+		{SHOCK_ANGLE2_CHANNEL, 0, 0, {}, 1}, // SHOCK_ANGLE2, 333 Hz
+		{BRAKE_TEMP_CHANNEL, 0, 0, {}, 1} // BRAKE TEMP 40 Hz
 };
 uint8_t wheel_speed_flag = 0; // wheel speed is from timers, not ADC; it gets a separate flag
 
@@ -43,6 +44,10 @@ void TelemNode_Init(){
 
 	WheelSpeed_Init(&wheel_1, &htim1);
 	WheelSpeed_Init(&wheel_2, &htim2);
+
+	// init the adc_channels and their IIR filters
+	// TODO
+	//IIR_Init();
 }
 
 

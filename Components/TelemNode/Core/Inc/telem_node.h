@@ -4,11 +4,14 @@
 
 #include "main.h"
 #include "config.h"
+#include "iir.h"
 
 typedef struct {
 	uint32_t channel_number;
 	uint8_t flag;
 	uint16_t adc_value;
+	IIR_t iir;
+	uint8_t uses_iir;
 } ADC_Channel_t;
 
 #define SHOCK_ANGLE1_CHANNEL ADC_CHANNEL_2

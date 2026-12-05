@@ -29,4 +29,11 @@
 		<nature>org.eclipse.cdt.managedbuilder.core.managedBuildNature</nature>
 		<nature>org.eclipse.cdt.managedbuilder.core.ScannerConfigNature</nature>
 	</natures>
+	<linkedResources>
+		<link>
+			<name>ADC</name>
+			<type>2</type>
+			<location>C:/Users/Vicle/Documents/FRUCD/FE14/FRUCD-Firmware/Libraries/ADC</location>
+		</link>
+	</linkedResources>
 </projectDescription>

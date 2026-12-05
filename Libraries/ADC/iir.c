@@ -1,6 +1,7 @@
 #include <stdint.h>
 
 #include "iir.h"
+#include "math.h"
 
 /**
   * @brief  Initializes an IIR filter
@@ -20,10 +21,10 @@ void IIR_Init(IIR_t *filter, float init_alpha, uint32_t init_val) {
   * @param  f_s: The sampling frequency for the filter
   * @param  init_val: The value to initialize prev_val to
   */
-void IIR_Init(IIR_t *filter, uint16_t f_c, uint16_t f_s, uint32_t init_val) {
-    filter->alpha = calculate_alpha(f_c, f_s);
-    filter->prev_val = init_val;
-}
+//void IIR_Init(IIR_t *filter, uint16_t f_c, uint16_t f_s, uint32_t init_val) {
+//    filter->alpha = calculate_alpha(f_c, f_s);
+//    filter->prev_val = init_val;
+//}
 
 /**
   * @brief  Updates an IIR filter and returns the filtered value
@@ -53,7 +54,7 @@ uint32_t IIR_update(IIR_t *filter, uint16_t curr_input) {
   * @retval The calculated alpha value
   */
 inline float calculate_alpha(uint16_t f_c, uint16_t f_s) {
-    return (1.0 - exp(-2.0 * 3.1415 * (f_c / f_s)));
+    return (1.0 - expf(-2.0 * 3.1415 * (f_c / f_s)));
     //f_c is the cutroff frequency
     //f_s is the sampling frequency
 }
